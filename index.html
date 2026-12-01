@@ -41,7 +41,8 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:.95}
-p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+p,.det dd,.job li,.nm b{text-align:justify;-webkit-hyphens:auto;hyphens:auto;text-wrap:pretty}
+p{text-justify:inter-word}
 .mono{font:500 11.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
 .wrap{width:min(1240px,100%);margin:0 auto;padding:0 clamp(16px,4vw,44px)}
 .lg{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--mut);font:500 9.5px/1 var(--mono);letter-spacing:.02em;color:var(--fg);flex:none;vertical-align:middle}
@@ -94,7 +95,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .name .ch{display:inline-block;font-variation-settings:"opsz" 144,"wght" var(--wg,480),"SOFT" 60,"WONK" 1;transition:font-variation-settings .45s cubic-bezier(.2,.8,.2,1);animation:focusIn 1.5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n) * 55ms)}
 @keyframes focusIn{from{opacity:0;filter:blur(18px);transform:translateY(.22em);font-variation-settings:"opsz" 144,"wght" 120,"SOFT" 100,"WONK" 1}}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-top:clamp(26px,4vw,48px)}
-.thesis{font:italic 400 clamp(28px,3.8vw,50px)/1.06 var(--serif);margin:0;max-width:20ch;letter-spacing:-.01em;text-align:left}
+.thesis{font:italic 400 clamp(28px,3.8vw,50px)/1.06 var(--serif);margin:0;max-width:20ch;letter-spacing:-.01em}
 .bio{margin:0;font-size:clamp(16px,1.45vw,18.5px);max-width:48ch;color:color-mix(in srgb,var(--fg) 88%,transparent)}
 .three{display:flex;flex-wrap:wrap;gap:clamp(22px,5vw,72px);margin-top:clamp(30px,5vw,56px)}
 .three a{text-decoration:none;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -131,7 +132,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .it .ent a:hover{color:var(--fg);text-decoration-color:currentColor}
 .now-row{position:relative;z-index:1;text-align:center;padding:90px 0 40px}
 .now-row b{display:block;font:300 clamp(64px,12vw,170px)/.85 var(--name);font-style:italic;letter-spacing:-.03em}
-.now-row p{margin:14px auto 0;max-width:40ch;color:var(--mut);text-align:center}
+.now-row p{margin:14px auto 0;max-width:40ch;color:var(--mut);text-align:center;text-align-last:center}
 .hud{position:fixed;left:50%;bottom:clamp(10px,2vw,22px);z-index:25;pointer-events:none;opacity:0;transform:translate(-50%,14px);transition:opacity .4s,transform .4s;display:flex;align-items:center;gap:14px;padding:6px 20px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--rule);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .hud.on{opacity:1;transform:translate(-50%,0)}
 .hud .yr{font:300 clamp(28px,3.4vw,44px)/.95 var(--name);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.03em}
@@ -143,7 +144,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .shead h2{font-size:clamp(34px,10.4vw,150px);font-weight:800;font-variation-settings:"wdth" 78;text-transform:uppercase;letter-spacing:-.02em;line-height:.84;-webkit-hyphens:none;hyphens:none}
 .shead h2 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.9,.2,1) both}
 @keyframes rise{from{transform:translateY(105%)}}
-.shead .lead{font:italic 400 clamp(21px,2.5vw,32px)/1.1 var(--serif);max-width:38ch;margin:16px 0 0;color:color-mix(in srgb,var(--fg) 88%,transparent);text-align:left}
+.shead .lead{font:italic 400 clamp(21px,2.5vw,32px)/1.1 var(--serif);max-width:38ch;margin:16px 0 0;color:color-mix(in srgb,var(--fg) 88%,transparent)}
 .kpis{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,72px);margin-top:clamp(22px,3.4vw,40px)}
 .kpis b{display:block;font:800 clamp(40px,5.6vw,78px)/.88 var(--display);font-variation-settings:"wdth" 78;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--acc)}
 .kpis b.pend{font:italic 400 clamp(26px,3vw,38px)/1.25 var(--serif);letter-spacing:0;opacity:.8}
@@ -173,7 +174,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .bar i{position:relative;display:block;width:100%;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 40ms);transition:background .25s,filter .25s,box-shadow .25s}
 @keyframes grow{from{transform:scaleX(0);opacity:0}}
 .bar .nm,.mk .nm{position:absolute;left:0;bottom:calc(100% + 4px);width:max-content;max-width:250px;white-space:normal;text-align:left;padding:9px 12px 10px;border-radius:10px;background:var(--bg);color:var(--fg);border:1px solid var(--rule);box-shadow:0 14px 30px -14px rgba(0,0,0,.45);opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:6}
-.nm b{display:block;font-size:13.5px;font-weight:650;line-height:1.25;text-wrap:balance}
+.nm b{text-align:left;display:block;font-size:13.5px;font-weight:650;line-height:1.25;text-wrap:balance}
 .nm small{display:block;margin-top:5px;font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .nm em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--acc)}
 .bar.dn .nm,.mk.dn .nm{bottom:auto;top:calc(100% + 4px);transform:translateY(-5px)}
@@ -207,7 +208,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,60px);margin-top:clamp(24px,3vw,40px);align-items:start}
 .det.show .dl>*{animation:stIn .65s cubic-bezier(.2,.8,.2,1) both}
 .det.show .dl>*:nth-child(2){animation-delay:.05s}.det.show .dl>*:nth-child(3){animation-delay:.1s}.det.show .dl>*:nth-child(4){animation-delay:.15s}.det.show .dl>*:nth-child(5){animation-delay:.2s}.det.show .dl>*:nth-child(6){animation-delay:.25s}.det.show .dl>*:nth-child(7){animation-delay:.3s}
-.det.show .slot{animation:slotIn .9s cubic-bezier(.2,.8,.2,1) both}.det.show .slot:nth-child(2){animation-delay:.12s}
+.det.show .art{animation:slotIn .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes stIn{from{opacity:0;transform:translateY(22px)}}
 @keyframes slotIn{from{opacity:0;transform:scale(.94)}}
 .det .yr{font:200 clamp(44px,7vw,104px)/.85 var(--display);font-variation-settings:"wdth" 78;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--acc)}
@@ -227,11 +228,31 @@ body[data-view="proyectos"] .bg{opacity:1}
 .snav button{width:46px;height:40px;border:1px solid var(--fg);border-radius:999px;font:500 16px/1 var(--mono);text-align:center;transition:background .2s,color .2s,transform .2s}
 .snav button:hover{background:var(--fg);color:var(--bg);transform:scale(1.06)}
 .snav span{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--mut);margin:0 6px;font-variant-numeric:tabular-nums}
-.dr{display:grid;gap:16px}
-.slot{aspect-ratio:16/10;border-radius:30px 30px 30px 8px;background:color-mix(in srgb,var(--fg) 7%,transparent);display:grid;place-items:center;text-align:center}
-.slot b{display:block;font:italic 400 clamp(26px,3vw,40px)/1 var(--serif)}
+.dr{position:sticky;top:90px}
+.art{aspect-ratio:4/3;border-radius:30px 30px 30px 8px;background:color-mix(in srgb,var(--fg) 5%,transparent);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;color:var(--acc)}
+.art svg{display:block;width:100%;height:100%}
+.art .rings circle{fill:none;stroke:var(--fg);stroke-opacity:.08;stroke-width:1;stroke-dasharray:3 7;transform-origin:300px 250px;animation:spin 90s linear infinite}
+.art .rings circle:nth-child(2n){animation-direction:reverse;animation-duration:120s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art .ay{font:200 92px/1 var(--display);font-variation-settings:"wdth" 78;fill:var(--fg);fill-opacity:.07;letter-spacing:-.03em}
+.art .m path,.art .m circle{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.art .m text{font:700 21px/1 var(--display);fill:currentColor}
+.det.show .art .m path,.det.show .art .m circle{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.5,0,.2,1) .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
 
 /* cv */
+.grp{font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:6px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.grp:not(:first-child){margin-top:34px}
+.dls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,36px)}
+.dls h3{grid-column:1/-1;font:italic 400 30px/1 var(--serif);margin:0;color:var(--acc)}
+.dlc{position:relative;padding:18px 18px 16px 22px;border-radius:16px;background:color-mix(in srgb,#fff 55%,transparent);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+.dlc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.dlc b{display:block;font:750 22px/1.1 var(--display);font-variation-settings:"wdth" 88;color:var(--c)}
+.dlc span{display:block;margin-top:6px;font-size:14px;color:var(--mut);min-height:2.6em}
+.dlb{display:flex;gap:8px;margin-top:12px}
+.dlb a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);font:600 13px/1 var(--display);text-decoration:none;transition:background .2s,color .2s}
+.dlb a:hover{background:var(--c);color:#fff}
+.dlb svg{width:20px;height:13px;border-radius:2px}
 .cv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);margin-top:clamp(24px,3.4vw,40px)}
 .prof{font-size:clamp(17px,1.7vw,20px);max-width:62ch;margin:18px 0 0}
 .job{position:relative;padding:0 0 30px 26px}
@@ -256,7 +277,8 @@ footer small a{color:var(--acc);text-underline-offset:3px;margin-left:14px}
 footer small a:first-child{margin-left:0}
 
 @media (max-width:860px){
-  .hero .sub,.cv,.det{grid-template-columns:minmax(0,1fr)}
+  .hero .sub,.cv,.det,.dls{grid-template-columns:minmax(0,1fr)}
+  .dr{position:static}
   .row{grid-template-columns:52px minmax(0,1fr)}
   .row.L .it,.row.R .it{grid-column:2;justify-self:start;text-align:left}
   .row.L .it .when,.row.L .it .ent{justify-content:flex-start}
@@ -354,12 +376,12 @@ var U={
  bio:["Ingeniero industrial y magíster en Gerencia de Proyectos Industriales, certificado PMP®, PMO Practitioner y PMI-ACP®. Lidero la entrega de valor en portafolios, programas y proyectos bajo marcos predictivos, híbridos y ágiles, en sectores como fintech, BPO, TI y social. Consultor y auditor de calidad bajo estándares ISO para empresas de diversos sectores, y docente catedrático de pregrado y posgrado, en modalidad virtual y presencial, en distintas instituciones educativas.",
       "Industrial engineer with a master's in Industrial Project Management, certified PMP®, PMO Practitioner and PMI-ACP®. I lead value delivery across portfolios, programmes and projects under predictive, hybrid and agile frameworks, in fintech, BPO, IT and the social sector. Quality consultant and auditor under ISO standards for companies across industries, and adjunct lecturer at undergraduate and postgraduate level, online and on campus, at several institutions."],
  tlhead:["Veinte años, <em>una línea</em>","Twenty years, <em>one line</em>"],
- m_p:["proyectos","projects"], m_d:["cursos impartidos","courses taught"], m_q:["clientes atendidos","clients served"],
+ m_p:["Proyectos","Projects"], m_d:["Cursos impartidos","Courses taught"], m_q:["Clientes atendidos","Clients served"],
  hoy:["Hoy","Today"], next:["Disponible para el siguiente proyecto.","Available for the next project."],
- lugar:["Lugar","Place"], ben:["Beneficiarios","Beneficiaries"], usd:["Presupuesto","Budget"], usdp:["por confirmar, en dólares","to be confirmed, in USD"],
- prog:["Programa","Programme"], antes:["Antes","Before"], desp:["Después","After"], hw:["Horas de trabajo","Hours of work"], horas:["Horas","Hours"], est:["Estudiantes","Learners"], pc:["por confirmar","to be confirmed"],
+ lugar:["Lugar","Place"], ben:["Beneficiarios","Beneficiaries"], usd:["Presupuesto","Budget"], usdp:["Por confirmar, en dólares","To be confirmed, in USD"],
+ prog:["Programa","Programme"], antes:["Antes","Before"], desp:["Después","After"], hw:["Horas de trabajo","Hours of work"], horas:["Horas","Hours"], est:["Estudiantes","Learners"], pc:["Por confirmar","To be confirmed"],
  then:["Entonces","Then"], img:["Imagen","Image"], prev:["Anterior","Previous"], nxt:["Siguiente","Next"],
- logros:["Logros","Achievements"], func:["Funciones","Responsibilities"], tl:["Línea de tiempo","Timeline"],
+ logros:["Logros","Achievements"], dl:["Descarga mi CV","Download my CV"], func:["Funciones","Responsibilities"], tl:["Línea de tiempo","Timeline"],
  prof:["Gerente de proyectos y portafolios en los sectores financiero, BPO, construcción, social y TI, con más de catorce años de experiencia, PMP® y PMI-ACP®. Implementé y lideré una oficina de proyectos que gestionó más de 50 proyectos corporativos en cinco años; gerencié una consultora para diseñar e implementar sistemas de gestión de calidad bajo estándares ISO; administré fondos para proyectos sociales en Colombia, con más de 20 iniciativas en cuatro años; cofundé un centro de atención de usuarios, y lideré la entrega de valor de una plataforma de pagos altamente regulada en Europa con tres equipos Scrum. Consultor e implementador de sistemas de gestión, auditor certificado con más de diez años de experiencia y, en paralelo, siempre docente catedrático en distintas universidades e instituciones.",
        "Project and portfolio manager in financial services, BPO, construction, the social sector and IT, with 14+ years of experience, PMP® and PMI-ACP®. I set up and led a project management office that ran 50+ corporate projects in five years; managed a consultancy that designed and implemented ISO quality management systems; administered funds for social projects in Colombia, with 20+ initiatives in four years; co-founded a customer contact centre; and led value delivery for a highly regulated payments platform in Europe with three Scrum teams. Management-systems consultant and implementer, certified auditor with 10+ years of experience, and throughout, an adjunct lecturer at several universities and institutions."]
 };
@@ -467,7 +489,7 @@ var IT=[
  {k:"h",a:2022.66,b:2023.55,w:"Ago 2022 — Jul 2023",s:S_HITO,t:["Inmersión en inglés en Malta","English immersion in Malta"],e:["malta"],role:["Estudiante de inglés","English student"],gate:1},
  {k:"d",a:2022.75,b:2022.95,w:"2022 · II",t:EEP,e:["uniguajira"],prog:CONS,role:R.pos,h:12,st:30,ds:D_EEP},
  {k:"h",a:2023.26,w:"6 Abr 2023",s:S_CERT,t:["Certificación PMO Practitioner","PMO Practitioner certification"],e:["welling"],role:R.cert,pm:1},
- {k:"p",a:2023.57,b:2026.75,w:"27 Jul 2023 — 30 Sep 2026",t:["Líder de entrega de valor de Paylado","Value delivery lead for Paylado"],e:["epg","merkur"],pl:"Sliema, Malta",role:["Senior Project Manager","Senior Project Manager"],usd:16470000,src:["€5 millones al año durante 3 años","€5 million a year for 3 years"],h:2280,hm:[60,38],ben:["Usuarios y comercios de la billetera paylado","paylado wallet users and merchants"],ds:["Entrega de valor en tres aplicaciones —app móvil, back office y portal de comercios— con tres equipos Scrum (~30 personas), bancos y proveedores de pago: más de 20 integraciones e iniciativas regulatorias.","Value delivery across three applications —mobile app, back office and merchant portal— with three Scrum teams (~30 people), banks and payment providers: 20+ integrations and regulatory initiatives."]},
+ {k:"p",a:2023.57,b:2026.75,w:"27 Jul 2023 — 30 Sep 2026",t:["Líder de entrega de valor de Paylado","Value delivery lead for Paylado"],e:["epg","merkur"],pl:"Sliema, Malta",role:["Senior Project Manager","Senior Project Manager"],usd:16470000,src:["€5 millones al año durante 3 años","€5 million a year for 3 years"],h:2280,hm:[60,38],ben:["Usuarios y comercios de la billetera Paylado","Paylado wallet users and merchants"],ds:["Entrega de valor en tres aplicaciones —app móvil, back office y portal de comercios— con tres equipos Scrum (~30 personas), bancos y proveedores de pago: más de 20 integraciones e iniciativas regulatorias.","Value delivery across three applications —mobile app, back office and merchant portal— with three Scrum teams (~30 people), banks and payment providers: 20+ integrations and regulatory initiatives."]},
  {k:"p",a:2024.45,b:2024.95,w:"2024",t:["Integración con SWIFT y el Banco Central de Malta","Integration with SWIFT and the Central Bank of Malta"],e:["epg","merkur"],pl:"Malta",role:R.gp,usd:162300,src:["€150.000","€150,000"],h:360,hm:[60,6],ben:["Usuarios de transferencias y la operación regulada de la plataforma","Transfer users and the platform's regulated operation"],ds:["Conexión de la plataforma a la red SWIFT y al Banco Central de Malta para transferencias internacionales y la operación regulada de la entidad de dinero electrónico.","Connecting the platform to the SWIFT network and the Central Bank of Malta for international transfers and the e-money institution's regulated operation."]},
  {k:"p",a:2025.3,b:2025.5,w:"Jun 2025",t:["Integración de pagos en tiempo real con Volt","Real-time payments integration with Volt"],e:["epg","merkur"],pl:"Malta",role:["Delivery Lead","Delivery Lead"],usd:135600,src:["€120.000","€120,000"],h:180,hm:[60,3],ben:["Usuarios de la billetera","Wallet users"],ds:["Recargas y retiros por open banking, de la cuenta bancaria a la billetera y de vuelta.","Open-banking top-ups and withdrawals, from bank account to wallet and back."]},
  {k:"p",a:2025.9,b:2026.7,w:"2026",t:["Automatización de flujos de gestión con IA","AI automation of project management workflows"],e:["epg","merkur"],pl:"Malta",role:R.gp,usd:46240,src:["€40.000","€40,000"],h:600,hm:[60,10],ben:["Equipos de producto, ingeniería, QA y cumplimiento","Product, engineering, QA and compliance teams"],ds:["Rediseño del gobierno de proyectos y su automatización con Atlassian Rovo y Claude: alertas, indicadores, bitácoras y matriz de riesgos conectados a Jira y Slack.","Redesigned project governance and automated it with Atlassian Rovo and Claude: alerts, KPIs, logs and a risk matrix wired into Jira and Slack."]},
@@ -500,14 +522,14 @@ function kpis(v){
   var L=lists(v), out=[];
   if(v==="proyectos"){
     var bn=0,us=0; L.forEach(function(x){ bn+=x.bn||0; us+=x.usd||0; });
-    out=[[fmt(bn)+"+",["beneficiarios con cifra documentada","beneficiaries with documented figures"]],[usd(us).replace(/ M$/," M+"),["en presupuestos de proyectos, en dólares","in project budgets, in US dollars"]],[fmt(L.reduce(function(a,x){ return a+(x.h||0); },0))+"+",["horas de trabajo, mi parte","hours of work, my share"]]];
+    out=[[fmt(bn)+"+",["Beneficiarios con cifra documentada","Beneficiaries with documented figures"]],[usd(us).replace(/ M$/," M+"),["En presupuestos de proyectos, en dólares","In project budgets, in US dollars"]],[fmt(L.reduce(function(a,x){ return a+(x.h||0); },0))+"+",["Horas de trabajo, mi parte","Hours of work, my share"]]];
   } else if(v==="docencia"){
     var st=0,h=0,en={}; L.forEach(function(x){ st+=x.st||0; h+=x.h||0; x.e.forEach(function(k){ en[k]=1; }); });
-    out=[[fmt(st)+"+",["estudiantes formados","learners trained"]],[Object.keys(en).length,["entidades","institutions"]],[h+"+",["horas de formación certificadas","certified teaching hours"]]];
+    out=[[fmt(st)+"+",["Estudiantes formados","Learners trained"]],[Object.keys(en).length,["Entidades","Institutions"]],[h+"+",["Horas de formación certificadas","Certified teaching hours"]]];
   } else {
     var cl={},ce=0; L.forEach(function(x){ if(x.cl) cl[x.cl]=1; ce+=x.cert||0; });
     var hh=0; L.forEach(function(x){ hh+=x.h||0; });
-    out=[[Object.keys(cl).length,["clientes","clients"]],[fmt(hh)+"+",["horas de trabajo","hours of work"]],[ce,["certificaciones ISO obtenidas","ISO certifications achieved"]]];
+    out=[[Object.keys(cl).length,["Clientes","Clients"]],[fmt(hh)+"+",["Horas de trabajo","Hours of work"]],[ce,["Certificaciones ISO obtenidas","ISO certifications achieved"]]];
   }
   return out.map(function(k){ return '<div><b'+(k[0]==null?' class="pend">'+u("pc"):'>'+k[0])+'</b><span>'+tr(k[1])+'</span></div>'; }).join("");
 }
@@ -771,6 +793,60 @@ function buildSection(v){
   pick(v,sel[v],false);
 }
 function selectById(v,id){ var n=-1; lists(v).forEach(function(x,i){ if(x.id===id) n=i; }); if(n>=0) pick(v,n,true); }
+/* ---------------- illustrations: one line drawing per kind of experience ---------------- */
+function P_(d){ return '<path d="'+d+'" pathLength="1"/>'; }
+function C_(x,y,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" pathLength="1"/>'; }
+var ART={
+ house:P_("M38 102 L100 50 L162 102")+P_("M54 90 V160 H146 V90")+P_("M86 160 V122 H114 V160")+P_("M122 76 V56 H136 V88"),
+ org:C_(100,44,14)+C_(52,118,12)+C_(100,118,12)+C_(148,118,12)+P_("M100 58 V86 M52 86 H148 M52 86 V106 M100 86 V106 M148 86 V106")+P_("M40 160 H64 M88 160 H112 M136 160 H160 M52 130 V160 M100 130 V160 M148 130 V160"),
+ laptop:P_("M50 56 H150 V124 H50 Z")+P_("M34 134 H166 L156 150 H44 Z")+P_("M86 76 L72 90 L86 104 M114 76 L128 90 L114 104 M106 72 L94 108"),
+ people:C_(100,62,16)+P_("M70 128 Q70 92 100 92 Q130 92 130 128")+C_(52,82,12)+P_("M30 138 Q30 108 52 108 Q66 108 72 118")+C_(148,82,12)+P_("M170 138 Q170 108 148 108 Q134 108 128 118")+P_("M30 160 H170"),
+ diploma:P_("M42 52 H158 V124 H42 Z")+P_("M58 72 H142 M58 90 H128 M58 106 H104")+C_(134,124,15)+P_("M126 137 L120 164 L134 154 L148 164 L142 137"),
+ sprout:P_("M100 162 V96")+P_("M100 118 C78 118 66 102 66 84 C88 84 100 100 100 118")+P_("M100 106 C122 106 136 88 136 68 C114 68 100 86 100 106")+P_("M52 162 H148")+P_("M40 140 Q30 130 40 120 L48 112 H64 V140 Z"),
+ phone:P_("M74 32 H126 Q136 32 136 42 V158 Q136 168 126 168 H74 Q64 168 64 158 V42 Q64 32 74 32 Z")+P_("M92 154 H108")+P_("M78 66 H122 V96 H78 Z M78 78 H122")+P_("M78 112 H104 M78 126 H96"),
+ bank:P_("M40 82 L100 48 L160 82 Z")+P_("M54 88 V142 M80 88 V142 M120 88 V142 M146 88 V142")+P_("M40 148 H160 M32 160 H168")+C_(100,68,6),
+ bolt:P_("M112 30 L62 108 H98 L86 170 L140 84 H104 Z")+P_("M40 60 L54 66 M36 100 H52 M150 132 L164 138 M148 160 H164"),
+ flow:C_(100,100,18)+C_(46,52,10)+C_(154,52,10)+C_(46,150,10)+C_(154,150,10)+P_("M54 58 L86 88 M146 58 L114 88 M54 144 L86 112 M146 144 L114 112")+P_("M100 90 V110 M90 100 H110"),
+ headset:P_("M52 112 V98 A48 48 0 0 1 148 98 V112")+P_("M40 104 H60 V142 H40 Z M140 104 H160 V142 H140 Z")+P_("M150 142 Q150 164 120 164 H106")+C_(100,164,6),
+ factory:P_("M34 160 V96 L66 112 V96 L98 112 V96 L130 112 V64 H152 V160 Z")+P_("M28 160 H172")+P_("M50 132 H62 M82 132 H94 M114 132 H126")+P_("M141 54 Q134 44 144 36 Q154 28 148 18"),
+ seal:C_(100,86,44)+C_(100,86,33)+P_("M82 86 L96 100 L120 74")+P_("M78 124 L66 166 L88 154 L100 170 L112 154 L134 166 L122 124"),
+ audit:P_("M58 42 H142 V166 H58 Z")+P_("M84 34 H116 V50 H84 Z")+P_("M72 78 L80 86 L94 72 M104 80 H128 M72 108 L80 116 L94 102 M104 110 H128 M72 138 H96")+C_(138,140,16)+P_("M150 152 L166 168"),
+ uni:P_("M36 80 L100 44 L164 80 Z")+P_("M48 86 V146 M74 86 V146 M100 86 V146 M126 86 V146 M152 86 V146")+P_("M36 152 H164 M28 164 H172")+C_(100,66,6),
+ logic:P_("M40 104 L60 64 L80 104")+P_("M100 64 L120 104 L140 64")+P_("M46 140 H86 V128")+P_("M108 136 H156 M144 124 L156 136 L144 148"),
+ curve:P_("M36 162 H168 M46 172 V38")+P_("M50 150 C86 146 108 62 162 48")+P_("M74 150 L150 72")+C_(112,110,5),
+ chart:P_("M36 108 H170 M44 40 V170")+P_("M58 112 V150 M80 112 V136 M102 104 V84 M124 104 V70 M146 104 V56")+P_("M58 150 Q100 120 150 46"),
+ book:P_("M100 58 Q74 46 42 54 V150 Q74 142 100 156 Q126 142 158 150 V54 Q126 46 100 58 Z")+P_("M100 58 V156")+P_("M56 76 Q74 72 88 78 M56 96 Q74 92 88 98 M112 78 Q126 72 144 76 M112 98 Q126 92 144 96"),
+ speech:P_("M40 48 H126 Q136 48 136 58 V96 Q136 106 126 106 H78 L58 124 V106 H50 Q40 106 40 96 V58 Q40 48 50 48 Z")+P_("M84 124 H150 Q160 124 160 134 V160 Q160 168 150 168 H146 V182 L130 168 H94 Q84 168 84 160 Z")+'<text x="88" y="86" text-anchor="middle">EN</text><text x="122" y="153" text-anchor="middle">ES</text>'
+};
+function icOf(x){
+  var t=x.t[0], has=function(s){ return t.indexOf(s)>=0; };
+  if(x.aud||has("Auditoría")) return "audit";
+  if(has("Fondo Adaptación")) return "house";
+  if(has("oficina de proyectos")) return "org";
+  if(has("Vive Digital")) return "laptop";
+  if(has("FONIÑEZ")) return "people";
+  if(has("ECAV")||has("Diplomado")||has("Diplomados")) return "diploma";
+  if(has("OIT")) return "sprout";
+  if(has("Paylado")) return "phone";
+  if(has("SWIFT")) return "bank";
+  if(has("Volt")) return "bolt";
+  if(has("IA")) return "flow";
+  if(has("Call Me")||has("Campaña")) return "headset";
+  if(has("Frigorífico")||has("Frigorinus")||has("planta de beneficio")) return "factory";
+  if(has("Bienestar")) return "uni";
+  if(has("Mantenimiento")) return "audit";
+  if(has("certificación")) return "seal";
+  if(has("Lógica")) return "logic";
+  if(has("Cálculo")) return "curve";
+  if(has("Seminario")) return "book";
+  if(has("English")) return "speech";
+  if(has("Gestión Humana")) return "people";
+  return "chart";
+}
+function art(x){
+  var rings=""; for(var i=1;i<=7;i++) rings+='<circle cx="300" cy="250" r="'+(i*42)+'"/>';
+  return '<div class="art"><svg viewBox="0 0 400 300" aria-hidden="true"><g class="rings">'+rings+'</g><text class="ay" x="380" y="282" text-anchor="end">'+Math.floor(x.a)+'</text><g class="m" transform="translate(100 50)">'+ART[icOf(x)]+'</g></svg></div>';
+}
 function pick(v,n,anim){
   var list=lists(v), Sx=SECS[v]; n=Math.max(0,Math.min(list.length-1,n)); sel[v]=n; var x=list[n];
   var g=$("g-"+v); if(!g) return;
@@ -782,50 +858,129 @@ function pick(v,n,anim){
   if(v==="docencia") rows+=row(u("prog"),tr(x.prog))+(x.h?row(u("horas"),x.h+" h"):"")+row(u("est"),x.st?fmt(x.st):u("pc"),x.st?"":"pend");
   function hrow(){ return row(u("hw"),x.h?fmt(x.h)+" h"+(x.hm?'<small class="src">'+x.hm[0]+' h/'+(LANG==="en"?"month":"mes")+' × '+fmt(x.hm[1])+(LANG==="en"?" months":" meses")+'</small>':(x.w2?'<small class="src">'+tr(x.w2)+'</small>':'')):u("pc"),x.h?"":"pend"); }
   if(v==="implementador") rows+=row(u("antes"),tr(x.bf))+row(u("desp"),tr(x.af))+(x.usd?row(u("usd"),usd(x.usd)+'<small class="src">'+tr(x.src)+'</small>'):"")+hrow();
-  var slots=Sx.slots===2?'<div class="slot"><b>'+u("then")+'</b></div><div class="slot"><b>'+u("hoy")+'</b></div>':'<div class="slot"><b>'+u("img")+'</b></div>';
   var st=$("s-"+v);
   st.innerHTML='<div class="dl"><div class="yr">'+Math.floor(x.a)+'</div><div class="ents">'+ents(x.e)+'</div><h3>'+tr(x.t)+'</h3><div class="when">'+dm(x.w)+'</div><div class="rl">'+tr(x.role)+'</div><p class="desc">'+tr(x.ds)+'</p><dl>'+rows+'</dl>'+
-    '<div class="snav"><button type="button" class="pv" aria-label="'+u("prev")+'">←</button><span>'+String(n+1).padStart(2,"0")+' / '+String(list.length).padStart(2,"0")+'</span><button type="button" class="nx" aria-label="'+u("nxt")+'">→</button></div></div><div class="dr" aria-hidden="true">'+slots+'</div>';
+    '<div class="snav"><button type="button" class="pv" aria-label="'+u("prev")+'">←</button><span>'+String(n+1).padStart(2,"0")+' / '+String(list.length).padStart(2,"0")+'</span><button type="button" class="nx" aria-label="'+u("nxt")+'">→</button></div></div><div class="dr" aria-hidden="true">'+art(x)+'</div>';
   st.querySelector(".pv").onclick=function(){ pick(v,n-1,true); }; st.querySelector(".nx").onclick=function(){ pick(v,n+1,true); };
   st.classList.remove("show"); void st.offsetWidth; st.classList.add("show");
 }
 
 /* ---------------- cv ---------------- */
-var CO=["Colombia","Colombia"];
+var CO=["Colombia","Colombia"], MT=["Malta","Malta"];
+/* [title, entities, country, dates, achievements, responsibilities, group] — every role, grouped:
+   gp = project and programme management, cq = consultancy, implementation and audit, dc = teaching */
 var JOBS=[
- [["Senior Project Manager","Senior Project Manager"],["epg","merkur"],["Malta","Malta"],"27 Jul 2023 — 30 Sep 2026",
-  [["Más de 20 integraciones entregadas, entre ellas SWIFT y el Banco Central de Malta, y Volt como Delivery Lead.","20+ integrations delivered, including SWIFT and the Central Bank of Malta, and Volt as Delivery Lead."],["Defectos activos reducidos de unos 45 a 5 o 6 con un nuevo flujo de triage.","Active defects cut from about 45 to 5–6 with a new triage flow."],["Alineación ante incidentes reducida de 1–2 días a unas 2 horas.","Incident alignment cut from 1–2 days to about 2 hours."]],
-  [["Dirigir la entrega de la billetera paylado, el portal de comercios y el back office con tres equipos Scrum (~30 personas).","Lead delivery of the paylado wallet, merchant portal and back office with three Scrum teams (~30 people)."],["Gobierno de proyectos, riesgos, dependencias y reportes a dirección; iniciativas de KYC y DORA.","Project governance, risks, dependencies and executive reporting; KYC and DORA initiatives."],["Automatizar el seguimiento con IA sobre Jira, Confluence y Slack.","Automate tracking with AI on top of Jira, Confluence and Slack."]]],
- [["Consultor senior","Senior Consultant"],["callme"],CO,"2 Ago 2018 — Ago 2022",
-  [["Campaña multicanal de atención a afectados por COVID-19 para la Gobernación de La Guajira (2020).","Multichannel COVID-19 response campaign for the Government of La Guajira (2020)."],["Campaña multicanal de citas de salud para la IPS Comfaguajira (2021).","Multichannel health-appointment campaign for IPS Comfaguajira (2021)."],["Más de 10 líneas de servicio digital y 20 empleos; empresa ganadora de Fondo Emprender 2018.","10+ digital service lines and 20 jobs; Fondo Emprender 2018 award."]],
-  [["Diseñar campañas de atención con IVR, bots, llamadas y chats.","Design service campaigns with IVR, bots, calls and chat."],["Definir costos, precios, procesos y la arquitectura tecnológica del servicio.","Define costs, pricing, processes and the service's technology architecture."]]],
+ [["Senior Project Manager · Líder de entrega de valor de Paylado","Senior Project Manager · Value delivery lead for Paylado"],["epg","merkur"],MT,"27 Jul 2023 — 30 Sep 2026",
+  [["Más de 20 integraciones entregadas, entre ellas SWIFT y el Banco Central de Malta, y Volt como Delivery Lead.","Delivered 20+ integrations, including SWIFT and the Central Bank of Malta, and Volt as Delivery Lead."],["Defectos activos reducidos de unos 45 a 5 o 6 con un nuevo flujo de triage.","Cut active defects from about 45 to 5–6 with a new triage flow."],["Alineación ante incidentes reducida de 1–2 días a unas 2 horas.","Cut incident alignment from 1–2 days to about 2 hours."],["Gobierno de proyectos automatizado con IA (Atlassian Rovo y Claude) sobre Jira y Slack.","Automated project governance with AI (Atlassian Rovo and Claude) on top of Jira and Slack."]],
+  [["Dirigir la entrega de la app móvil, el back office y el portal de comercios de Paylado con tres equipos Scrum (~30 personas).","Lead delivery of the Paylado mobile app, back office and merchant portal with three Scrum teams (~30 people)."],["Gestionar riesgos, dependencias, proveedores y bancos, y reportar a la dirección.","Manage risks, dependencies, vendors and banks, and report to senior management."],["Coordinar iniciativas regulatorias de KYC y DORA.","Coordinate KYC and DORA regulatory initiatives."]],"gp"],
  [["Jefe de Sección de Programas y Proyectos Sociales","Head of Social Programmes and Projects"],["comfa"],CO,"Abr 2017 — 16 Ago 2022",
-  [["Más de 35.000 beneficiarios atendidos desde 2017.","35,000+ beneficiaries served since 2017."],["Más de 20 proyectos ejecutados y cerrados sin hallazgos abiertos.","20+ projects delivered and closed with no open audit findings."],["Más de 10.000 millones de pesos gestionados para nuevos programas.","COP 10+ billion secured for new programmes."]],
-  [["Administrar el fondo FONIÑEZ y el portafolio de programas sociales.","Manage the FONIÑEZ fund and the social programme portfolio."],["Presupuesto, contratos, control de cambios e informes a financiadores y entes de control.","Budget, contracts, change control and reporting to funders and oversight bodies."],["Coordinar más de cinco equipos multidisciplinarios y a los operadores.","Coordinate 5+ multidisciplinary teams and the delivery partners."]]],
+  [["Más de 35.000 beneficiarios atendidos desde 2017.","Served 35,000+ beneficiaries since 2017."],["Más de 20 proyectos ejecutados en cuatro años y cerrados sin hallazgos abiertos.","Delivered 20+ projects in four years, closed with no open audit findings."],["Portafolio de COP 40.000 millones (unos USD 13,6 millones) administrado.","Managed a COP 40 billion portfolio (about USD 13.6 million)."]],
+  [["Administrar el fondo FONIÑEZ y el portafolio de programas sociales (grants).","Run the FONIÑEZ fund and the social programmes portfolio (grants)."],["Presupuesto, contratos, control de cambios e informes a financiadores y entes de control.","Budget, contracts, change control and reporting to funders and oversight bodies."],["Coordinar más de cinco equipos multidisciplinarios y a los operadores.","Coordinate 5+ multidisciplinary teams and the delivery partners."]],"gp"],
+ [["Director del proyecto en La Guajira","Project Director, La Guajira"],["oit","minenergia","comfa"],CO,"Sep 2021 — Ago 2022",
+  [["60 familias de vendedores informales de combustible acompañadas hacia nuevos medios de vida.","Supported 60 families of informal fuel sellers into new livelihoods."],["Presupuesto de COP 1.200 millones (unos USD 321.000).","Budget of COP 1.2 billion (about USD 321,000)."]],
+  [["Operar en La Guajira el proyecto de reconversión laboral de la OIT y el Ministerio de Minas y Energía.","Run in La Guajira the ILO and Ministry of Mines and Energy livelihood-transition project."],["Coordinar equipo territorial, aliados e informes al financiador.","Coordinate the field team, partners and reporting to the funder."]],"gp"],
+ [["Cofundador y consultor senior","Co-founder and Senior Consultant"],["callme","femp"],CO,"2 Ago 2018 — Ago 2022",
+  [["Plan de negocio ganador de Fondo Emprender (SENA) en 2018, por COP 130 millones.","Business plan won Fondo Emprender (SENA) funding in 2018: COP 130 million."],["Empresa implementada en 2019 y en operación desde 2020, con más de 20 empleos.","Company launched in 2019 and operating since 2020, with 20+ jobs."],["Campañas multicanal para la Gobernación de La Guajira (COVID-19, 2020) y la IPS Comfaguajira (citas de salud, 2021).","Multichannel campaigns for the Government of La Guajira (COVID-19, 2020) and IPS Comfaguajira (health appointments, 2021)."]],
+  [["Diseñar campañas de atención con IVR, bots, llamadas y chats.","Design service campaigns with IVR, bots, calls and chat."],["Definir costos, precios, procesos y la arquitectura tecnológica del servicio.","Define costs, pricing, processes and the service's technology architecture."]],"gp"],
+ [["Gerente Región La Guajira","Regional Manager, La Guajira"],["ecav","sena"],CO,"Jul — Nov 2019",
+  [["400 trabajadores formados en proyectos, Scrum e innovación.","Trained 400 employees in projects, Scrum and innovation."],["Presupuesto de COP 400 millones (unos USD 122.000).","Budget of COP 400 million (about USD 122,000)."]],
+  [["Ejecutar en Riohacha y Uribia la Formación Continua Especializada del convenio 0032 de 2019 con el SENA.","Deliver in Riohacha and Uribia the specialised continuing-education programme under SENA agreement 0032 of 2019."],["Programación, docentes, participantes e informes.","Scheduling, lecturers, participants and reporting."]],"gp"],
  [["Jefe de Gestión de Proyectos · Líder de PMO","Head of Project Management · PMO Lead"],["comfa"],CO,"1 Jul 2012 — 31 Mar 2017",
-  [["Oficina de proyectos diseñada e implementada desde cero.","Project office designed and implemented from scratch."],["Más de 50 proyectos corporativos gestionados en cinco años; más de 20 gerentes formados.","50+ corporate projects managed in five years; 20+ project managers trained."],["Gerencia de La Guajira Vive Digital con el Ministerio TIC.","Managed La Guajira Vive Digital with the ICT Ministry."]],
-  [["Modelo de gobierno, metodología, plantillas e indicadores.","Governance model, methodology, templates and KPIs."],["Pre-evaluación de inversiones y casos de negocio para la junta directiva.","Investment pre-appraisal and business cases for the board."],["Seguimiento y cierre de proyectos de salud, educación, construcción y TI.","Monitoring and closure of health, education, construction and IT projects."]]],
+  [["Oficina de proyectos diseñada e implementada desde cero.","Designed and implemented the project office from scratch."],["Más de 50 proyectos corporativos gestionados en cinco años; más de 20 gerentes formados.","Managed 50+ corporate projects in five years; trained 20+ project managers."],["Gerencia de La Guajira Vive Digital con el Ministerio TIC: 7 colegios dotados y 2.940 docentes y estudiantes formados.","Managed La Guajira Vive Digital with the ICT Ministry: 7 schools equipped and 2,940 teachers and students trained."]],
+  [["Modelo de gobierno, metodología, plantillas e indicadores.","Governance model, methodology, templates and KPIs."],["Pre-evaluación de inversiones y casos de negocio para la junta directiva.","Investment pre-appraisal and business cases for the board."],["Seguimiento y cierre de proyectos de salud, educación, construcción y TI.","Monitoring and closure of health, education, construction and IT projects."]],"gp"],
+ [["Director de la etapa de licitación","Tender Stage Director"],["fa","comfa"],CO,"2011 — 2013",
+  [["Comfaguajira elegida operador zonal del programa de reconstrucción de vivienda: propuesta de 12.000 viviendas, COP 24.000 millones.","Comfaguajira selected as zonal operator of the housing reconstruction programme: a 12,000-home proposal worth COP 24 billion."]],
+  [["Dirigir la propuesta y su primer entregable, la caracterización de la población damnificada por la ola invernal 2010–2011.","Lead the bid and its first deliverable, the survey of households hit by the 2010–2011 floods."]],"gp"],
+ [["Vicepresidente de educación (voluntario)","Vice-President of Education (volunteer)"],["pmi"],CO,"Feb — Ago 2020",
+  [["Voluntario desde 2016 en la creación del capítulo PMI Caribe; reconocido como voluntario del PMI en 2020.","Volunteer since 2016 in founding the PMI Caribbean chapter; recognised as a PMI volunteer in 2020."]],
+  [["Programar la agenda académica del capítulo y la difusión de los estándares del PMI en la región Caribe.","Plan the chapter's education agenda and promote PMI standards across the Caribbean region."]],"gp"],
  [["Gerente","Managing Director"],["gecco"],CO,"18 Jul 2012 — 2019",
-  [["Certificación ISO 9001 de CIAT Riohacha en 2013.","ISO 9001 certification for CIAT Riohacha in 2013."],["Sistemas de gestión para Coopesagua, Enrique Griego Barros, Frigorinus y la planta de Tauramena.","Management systems for Coopesagua, Enrique Griego Barros, Frigorinus and the Tauramena plant."]],
-  [["Dirigir cada consultoría de la propuesta al cierre.","Lead each consultancy from proposal to closure."],["Diagnóstico, diseño, implementación y auditoría de sistemas de gestión.","Assessment, design, implementation and audit of management systems."]]],
+  [["Implementación y certificación ISO 9001 de Edel Brito (2012–2013), CIAT Riohacha (2013), Coopesagua (2013) y Enrique Griego Barros (2018).","ISO 9001 implementation and certification for Edel Brito (2012–2013), CIAT Riohacha (2013), Coopesagua (2013) and Enrique Griego Barros (2018)."],["Diseño del sistema de gestión de calidad de Frigorinus y sistema de calidad de la planta de beneficio de Tauramena, con evaluaciones financieras del negocio.","Quality management system design for Frigorinus and the Tauramena meat-processing plant, with financial appraisals of the business."],["Mantenimiento del sistema certificado de CIAT Riohacha (2014–2015).","Maintained CIAT Riohacha's certified system (2014–2015)."]],
+  [["Dirigir cada consultoría de la propuesta al cierre.","Lead each consultancy from proposal to closure."],["Diagnóstico, procesos documentados, indicadores, auditorías internas y acciones de mejora hasta la certificación ICONTEC.","Assessment, documented processes, KPIs, internal audits and improvement actions through to ICONTEC certification."]],"cq"],
+ [["Consultor senior","Senior Consultant"],["nunchia"],CO,"2026",
+  [["Componente del sistema de gestión de calidad del estudio de factibilidad del Frigorífico Regional de Casanare.","Quality management system component of the feasibility study for the Casanare Regional Meat-Processing Plant."]],
+  [["Diseñar el sistema de gestión de calidad de la planta y apoyar el estudio de mercado, financiero y de gobernanza.","Design the plant's quality management system and support the market, financial and governance study."]],"cq"],
+ [["Auditor interno · líder de equipo auditor","Internal Auditor · Audit Team Lead"],["comfa"],CO,"2010 — 2022",
+  [["24 auditorías internas lideradas, dos por año, a los procesos de TI, educación, salud, vivienda, mercadeo, compras y almacén, y talento humano.","Led 24 internal audits, two a year, of the IT, education, health, housing, marketing, procurement and warehouse, and human resources processes."]],
+  [["Preparar, ejecutar e informar cada auditoría bajo ISO 9001, 14001 y 31000, con reuniones de apertura y cierre.","Prepare, run and report each audit under ISO 9001, 14001 and 31000, with opening and closing meetings."]],"cq"],
  [["Analista de Calidad","Quality Analyst"],["comfa"],CO,"14 Abr 2009 — 30 Jun 2012",
-  [["Diseño, implementación y certificación del sistema de gestión de calidad.","Designed, implemented and certified the quality management system."],["Tablero corporativo de indicadores de calidad.","Corporate quality KPI dashboard."],["Líder de equipo auditor en más de 10 auditorías internas.","Audit team lead on 10+ internal audits."]],
-  [["Documentar, medir y mejorar procesos con sus líderes.","Document, measure and improve processes with their owners."],["Auditoría interna, acciones de mejora y seguimiento de riesgos.","Internal audit, improvement actions and risk follow-up."]]]
+  [["Diseño, implementación y certificación del sistema de gestión de calidad.","Designed, implemented and certified the quality management system."],["Tablero corporativo de indicadores de calidad.","Built the corporate quality KPI dashboard."]],
+  [["Documentar, medir y mejorar procesos con sus líderes.","Document, measure and improve processes with their owners."],["Asesorar a los líderes de TI, educación, planeación y mercadeo.","Advise the IT, education, planning and marketing leads."]],"cq"],
+ [["Consultor de calidad","Quality Consultant"],["uniguajira"],CO,"Ago 2006 — Dic 2007",
+  [["Piloto ISO 9001 de Bienestar Universitario: la primera piedra del sistema de gestión de calidad de la universidad.","ISO 9001 pilot for the Student Welfare office: the first stone of the university's quality management system."]],
+  [["Procesos, manual de calidad, procedimientos e indicadores, con la capacitación del equipo.","Processes, quality manual, procedures and indicators, with team training."]],"cq"],
+ [["Instructor virtual de inglés","Online English Instructor"],["sena"],CO,"Feb — 5 Nov 2026",
+  [["32 fichas de English Does Work y 2.560 aprendices formados.","Taught 32 English Does Work groups and 2,560 learners."]],
+  [["Formación virtual en inglés para el trabajo según el Marco Común Europeo, con un nivel distinto cada mes.","Online English for work aligned with the Common European Framework, with a different level each month."]],"dc"],
+ [["Docente catedrático de posgrado","Adjunct Postgraduate Lecturer"],["uniguajira"],CO,"2018 — 2022",
+  [["Siete módulos y 176 horas certificadas en la Especialización en Gerencia de Construcción y la Maestría en Gestión de la Tecnología y la Innovación.","Seven modules and 176 certified hours in the Specialisation in Construction Management and the Master's in Technology and Innovation Management."]],
+  [["Evaluación Económica de Proyectos, Formulación y Evaluación de Proyectos, y Gestión Financiera de Proyectos.","Economic Appraisal of Projects, Project Design and Appraisal, and Project Financial Management."]],"dc"],
+ [["Docente catedrático","Adjunct Lecturer"],["uniguajira"],CO,"Feb 2015 — Ago 2023",
+  [["17 cursos de pregrado entre 2015 y 2022, con unos 30 estudiantes por curso.","17 undergraduate courses between 2015 and 2022, about 30 students each."],["Director de trabajos de grado y conferencista en seminarios.","Thesis supervisor and seminar speaker."]],
+  [["Formulación y Evaluación de Proyectos, y Seminario de Investigación.","Project Design and Appraisal, and Research Seminar."]],"dc"],
+ [["Docente","Lecturer"],["gyd"],CO,"2018 · 2020",
+  [["Diplomado en Planificación y Gestión de Proyectos (PMBOK® 6) y diplomados de Formación Continua Especializada.","Diploma in Project Planning and Management (PMBOK® 6) and specialised continuing-education diploma courses."]],
+  [["Formar a trabajadores de empresas en planificación, cronograma, costos y riesgos.","Train company employees in planning, schedule, cost and risk."]],"dc"],
+ [["Tutor virtual","Online Tutor"],["unad"],CO,"Mar 2008 — Dic 2011",
+  [["Cuatro cursos y unos 330 estudiantes: Lógica Matemática (2008, 2009 y 2011) y Cálculo I (2009).","Four courses and about 330 students: Mathematical Logic (2008, 2009 and 2011) and Calculus I (2009)."],["Certificado como tutor virtual de curso académico (2008).","Certified as a virtual academic course tutor (2008)."]],
+  [["Tutoría virtual de cursos de ciencias básicas en el centro regional de La Guajira.","Online tutoring of basic-science courses at the La Guajira regional centre."]],"dc"],
+ [["Instructor · tutor virtual","Instructor · Online Tutor"],["sena"],CO,"Sep — Dic 2009",
+  [["Curso virtual de gestión humana, calidad y proyectos.","Online course in people management, quality and projects."]],
+  [["Formación virtual para el trabajo.","Online vocational training."]],"dc"]
 ];
+var GROUPS={gp:["Dirección de proyectos y programas","Project and programme management"],cq:["Consultoría, implementación y auditoría","Consultancy, implementation and audit"],dc:["Docencia","Teaching"]};
 var SIDE=[
  [["Habilidades","Skills"],[[["Dirección de proyectos y portafolios","Project and portfolio management"]],[["PMO y gobierno de proyectos","PMO and project governance"]],[["Formulación y evaluación financiera","Project design and financial appraisal"]],[["Entrega ágil: Scrum y Kanban","Agile delivery: Scrum and Kanban"]],[["Sistemas de gestión ISO y auditoría","ISO management systems and audit"]],[["Gestión de fondos públicos","Public fund management"]],[["Docencia y formación","Teaching and training"]]]],
  [["Formación","Education"],[[["Magíster en Gerencia de Proyectos Industriales","Master's in Industrial Project Management"],"URBE, Maracaibo · 7 May 2011"],[["Ingeniero Industrial","BSc Industrial Engineering"],"Universidad de La Guajira · 14 Jul 2006"]]],
  [["Certificaciones","Certifications"],[[["Tutor virtual de curso académico","Virtual academic course tutor"],"UNAD · 30 Sep 2008"],[["Auditor interno ISO 9001:2008","ISO 9001:2008 internal auditor"],"INLAC · 2010"],[["Auditor interno HSEQ","HSEQ internal auditor"],"ICONTEC · 2012"],["PMP®","PMI · 19 Ene 2016"],["Scrum Master Professional (SMPC®)",["CertiProf · 2022, renovada en 2026","CertiProf · 2022, renewed 2026"]],["PMO Practitioner","Wellingtone · 6 Abr 2023"],[["Inglés Michigan (MET) · B2","English, Michigan (MET) · B2"],"Michigan Language Assessment · 26 Jun 2025"],["PMI-ACP®","PMI · 10 Nov 2026"]]],
- [["Formación complementaria","Further training"],[[["Acciones Correctivas y Preventivas","Corrective and Preventive Action"],"ICONTEC · 2008"],[["Indicadores de Gestión","Management Indicators"],"ICONTEC · 2009"],[["Administración Integral de Riesgos","Integrated Risk Management"],"AUDISIS · 2010"],[["Taller de estructuración de proyectos de CT+I en el Caribe","Workshop on structuring science, technology and innovation projects"],"Universidad del Norte · 2012"],[["Diseño y Desarrollo en ISO 9001:2008","Design and Development under ISO 9001:2008"],"INLAC · 2012"],[["Actualización ISO 9001:2015 e ISO 14001:2015","ISO 9001:2015 and ISO 14001:2015 update"],"ICONTEC · 11 — 12 Mar 2016"],[["Diplomado Consultor y coach en gestión de proyectos (65 h)","Diploma: project management consultant and coach (65 h)"],"Jun — Ago 2018"]]],
+ [["Formación complementaria","Further training"],[[["Acciones Correctivas y Preventivas","Corrective and Preventive Action"],"ICONTEC · 2008"],[["Indicadores de Gestión","Management Indicators"],"ICONTEC · 2009"],[["Administración Integral de Riesgos","Integrated Risk Management"],"AUDISIS · 2010"],[["Taller de estructuración de proyectos de CT+I en el Caribe","Workshop on structuring science, technology and innovation projects"],"Universidad del Norte · 2012"],[["Diseño y Desarrollo en ISO 9001:2008","Design and Development under ISO 9001:2008"],"INLAC · 2012"],[["Actualización ISO 9001:2015 e ISO 14001:2015","ISO 9001:2015 and ISO 14001:2015 update"],"ICONTEC · 11 — 12 Mar 2016"],[["Diplomado Consultor y coach en gestión de proyectos (65 h)","Diploma: Project management consultant and coach (65 h)"],"Jun — Ago 2018"]]],
  [["Herramientas","Tools"],[["Jira · Confluence · Atlassian Rovo · Slack"],[["Excel financiero · Power BI · MS Project","Financial Excel · Power BI · MS Project"]],["Claude · ChatGPT"]]],
  [["Idiomas","Languages"],[[["Español","Spanish"],["Nativo","Native"]],[["Inglés","English"],"B2 · Michigan (MET)"]]]
 ];
+/* downloadable CVs, one per profile */
+var CVP={
+ proyectos:{n:["Proyectos","Projects"],g:["gp","cq","dc"],c:"#2a48d8",t:["Gerente de proyectos y portafolios · PMP® · PMI-ACP®","Project and Portfolio Manager · PMP® · PMI-ACP®"],prof:function(){ return u("prof"); }},
+ docencia:{n:["Docente","Teaching"],g:["dc","gp","cq"],c:"#0b8577",t:["Docente universitario e instructor · Gerencia de proyectos","University Lecturer and Instructor · Project Management"],prof:function(){ return tr(SECS.docencia.prof); }},
+ implementador:{n:["Implementador","Implementation"],g:["cq","gp","dc"],c:"#9a3478",t:["Consultor e implementador de sistemas de gestión ISO · Auditor interno","ISO Management Systems Consultant and Implementer · Internal Auditor"],prof:function(){ return tr(SECS.implementador.prof); }}
+};
+function cvFile(p,l){ return "cv/Mauricio_Celedon_CV_"+CVP[p].n[0].replace(/ /g,"_")+"_"+l.toUpperCase()+".pdf"; }
+function entName(k){ var e=E[k]; return e[1]?'<a href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+'</a>':e[0]; }
 function buildCV(){
   function li(a){ return "<li>"+tr(a)+"</li>"; }
-  var jobs=JOBS.map(function(j,i){ return '<div class="job" style="--dl:-'+(i*1.5)+'s"><h3>'+tr(j[0])+'</h3><div class="co">'+j[1].map(function(k){ var e=E[k]; return e[1]?'<a href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+'</a>':e[0]; }).join(" · ")+'</div><div class="wh">'+tr(j[2])+' · '+dm(j[3])+'</div><h4>'+u("logros")+'</h4><ul>'+j[4].map(li).join("")+'</ul><h4>'+u("func")+'</h4><ul>'+j[5].map(li).join("")+'</ul></div>'; }).join("");
+  var jobs=["gp","cq","dc"].map(function(g){ return '<h3 class="grp">'+tr(GROUPS[g])+'</h3>'+JOBS.filter(function(j){ return j[6]===g; }).map(function(j,i){
+    return '<div class="job" style="--dl:-'+(i*1.5)+'s"><h3>'+tr(j[0])+'</h3><div class="co">'+j[1].map(entName).join(" · ")+'</div><div class="wh">'+tr(j[2])+' · '+dm(j[3])+'</div><h4>'+u("logros")+'</h4><ul>'+j[4].map(li).join("")+'</ul><h4>'+u("func")+'</h4><ul>'+j[5].map(li).join("")+'</ul></div>'; }).join(""); }).join("");
   var side=SIDE.map(function(g){ return '<h3>'+tr(g[0])+'</h3><ul>'+g[1].map(function(i){ var sm=i[1]?dm(tr(i[1])):""; return '<li>'+tr(i[0])+(sm?'<small>'+sm+'</small>':'')+'</li>'; }).join("")+'</ul>'; }).join("");
-  $("cvWrap").innerHTML='<div class="shead"><h2><span>CV</span></h2><p class="prof">'+u("prof")+'</p></div><div class="cv"><div>'+jobs+'</div><div class="side">'+side+'</div></div>';
+  var dl='<div class="dls"><h3>'+u("dl")+'</h3>'+Object.keys(CVP).map(function(p){ var P=CVP[p];
+    return '<div class="dlc" style="--c:'+P.c+'"><b>'+tr(P.n)+'</b><span>'+tr(P.t)+'</span><div class="dlb"><a href="'+cvFile(p,"es")+'" download>'+FLAG.es+' PDF</a><a href="'+cvFile(p,"en")+'" download>'+FLAG.en+' PDF</a></div></div>'; }).join("")+'</div>';
+  $("cvWrap").innerHTML='<div class="shead"><h2><span>CV</span></h2><p class="prof">'+u("prof")+'</p></div>'+dl+'<div class="cv"><div>'+jobs+'</div><div class="side">'+side+'</div></div>';
 }
+var FLAG={es:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+ en:'<svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>'};
+/* printable CV, used to build the downloadable PDFs */
+window.__cvDoc=function(p,l,fontBase){
+  var keep=LANG; LANG=l; var P=CVP[p], fb=fontBase||"";
+  function li(a){ return "<li>"+tr(a)+"</li>"; }
+  var exp=P.g.map(function(g,gi){ var js=JOBS.filter(function(j){ return j[6]===g; });
+    return '<h2>'+tr(GROUPS[g])+'</h2>'+js.map(function(j){
+      var head='<div class="jh"><b>'+tr(j[0])+'</b><span>'+dm(j[3])+'</span></div><div class="co">'+j[1].map(function(k){ return E[k][0]; }).join(" · ")+' · '+tr(j[2])+'</div>';
+      return '<div class="job">'+head+(gi===0?'<ul>'+j[4].map(li).join("")+j[5].map(li).join("")+'</ul>':'<ul>'+li(j[4][0])+'</ul>')+'</div>'; }).join(""); }).join("");
+  var side=SIDE.map(function(g){ return '<div class="sb"><h2>'+tr(g[0])+'</h2><ul>'+g[1].map(function(i){ var sm=i[1]?dm(tr(i[1])):""; return '<li>'+tr(i[0])+(sm?' <small>· '+sm+'</small>':'')+'</li>'; }).join("")+'</ul></div>'; }).join("");
+  var ff=function(n,f,w,s){ return '@font-face{font-family:"'+n+'";src:url("'+fb+f+'") format("woff2");font-weight:'+w+';font-style:'+(s||"normal")+'}'; };
+  var html='<!DOCTYPE html><html lang="'+l+'"><head><meta charset="utf-8"><title>Mauricio Celedón Baza · CV</title><style>'+
+   ff("Fraunces","fraunces-latin-600-normal.woff2",600)+ff("Fraunces","fraunces-latin-400-italic.woff2",400,"italic")+
+   ff("Bricolage","bricolage-grotesque-latin-400-normal.woff2",400)+ff("Bricolage","bricolage-grotesque-latin-600-normal.woff2",600)+ff("Bricolage","bricolage-grotesque-latin-700-normal.woff2",700)+
+   ff("Plex Mono","ibm-plex-mono-latin-500-normal.woff2",500)+
+   '@page{size:A4;margin:14mm 15mm 14mm}*{box-sizing:border-box}body{margin:0;font:400 9.6pt/1.42 "Bricolage",Arial,sans-serif;color:#141a2e;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+   'header{border-left:5px solid '+P.c+';padding:2px 0 2px 14px;margin-bottom:12px}h1{font:600 26pt/1 "Fraunces",Georgia,serif;margin:0;letter-spacing:-.01em}'+
+   '.ti{font:400 italic 12.5pt/1.25 "Fraunces",Georgia,serif;color:'+P.c+';margin-top:4px}.ct{margin-top:7px;font:500 7.8pt/1.6 "Plex Mono",monospace;letter-spacing:.02em;color:#3a4160}.ct a{color:inherit;text-decoration:none}.ct span{margin-right:12px;white-space:nowrap}'+
+   'p.pf{margin:0 0 6px;text-align:justify;hyphens:auto}h2{font:600 8pt/1 "Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:'+P.c+';margin:12px 0 6px;padding-bottom:4px;border-bottom:1px solid #d9dceb}'+
+   '.job{margin:0 0 7px;break-inside:avoid}.jh{display:flex;justify-content:space-between;gap:12px}.jh b{font-weight:700;font-size:10pt}.jh span{font:500 7.6pt/1.6 "Plex Mono",monospace;color:#555c78;white-space:nowrap}.co{font-weight:600;color:#3a4160;font-size:9pt}'+
+   'ul{margin:3px 0 0;padding-left:14px}li{margin:1px 0;text-align:justify;hyphens:auto}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.sb{break-inside:avoid}.sb ul{list-style:none;padding:0}.sb li{text-align:left;margin:2px 0}.sb small{color:#555c78}'+
+   '</style></head><body><header><h1>Mauricio Celedón Baza</h1><div class="ti">'+tr(P.t)+'</div><div class="ct">'+
+   '<span><a href="mailto:contacto@maurocelba.com">contacto@maurocelba.com</a></span><span><a href="https://wa.me/35699770463">WhatsApp Malta +356 9977 0463</a></span><span><a href="https://wa.me/573002831676">WhatsApp Colombia +57 300 283 1676</a></span><span><a href="https://maurocelba.com">maurocelba.com</a></span><span><a href="https://www.linkedin.com/in/mauricio-celedon-baza-5a5bb058">LinkedIn</a></span></div></header>'+
+   '<h2>'+(l==="en"?"Profile":"Perfil")+'</h2><p class="pf">'+P.prof()+'</p>'+exp+'<div class="cols">'+side+'</div></body></html>';
+  LANG=keep; return html;
+};
 
 /* ---------------- start ---------------- */
 function buildStatic(){
