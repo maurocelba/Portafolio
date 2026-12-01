@@ -95,7 +95,7 @@ body[data-view="proyectos"] .bg{opacity:1}
 .name .ch{display:inline-block;font-variation-settings:"opsz" 144,"wght" var(--wg,480),"SOFT" 60,"WONK" 1;transition:font-variation-settings .45s cubic-bezier(.2,.8,.2,1);animation:focusIn 1.5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n) * 55ms)}
 @keyframes focusIn{from{opacity:0;filter:blur(18px);transform:translateY(.22em);font-variation-settings:"opsz" 144,"wght" 120,"SOFT" 100,"WONK" 1}}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-top:clamp(26px,4vw,48px)}
-.thesis{font:italic 400 clamp(28px,3.8vw,50px)/1.06 var(--serif);margin:0;max-width:20ch;letter-spacing:-.01em}
+.thesis{font:italic 400 clamp(28px,3.8vw,50px)/1.06 var(--serif);margin:0;max-width:20ch;letter-spacing:-.01em;text-align:left}
 .bio{margin:0;font-size:clamp(16px,1.45vw,18.5px);max-width:48ch;color:color-mix(in srgb,var(--fg) 88%,transparent)}
 .three{display:flex;flex-wrap:wrap;gap:clamp(22px,5vw,72px);margin-top:clamp(30px,5vw,56px)}
 .three a{text-decoration:none;display:block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -105,7 +105,13 @@ body[data-view="proyectos"] .bg{opacity:1}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
 .marq{margin-top:34px;overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marq div{display:inline-flex;gap:26px;padding:6px 0;animation:marq 60s linear infinite}
-.marq .lg{width:46px;height:46px;font-size:12px;border-color:var(--rule)}
+.marq div{align-items:center}
+.marq .mq{display:inline-flex;align-items:center;height:52px;padding:6px 14px;border-radius:12px;background:#fff;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
+.marq .mq img{height:40px;width:auto;display:block}
+.marq .mqt{font:650 14px/1.1 var(--display);font-variation-settings:"wdth" 88;color:#15235c;white-space:nowrap}
+.lgi{width:auto;min-width:30px;padding:3px 6px;border:0;border-radius:7px;background:#fff;box-shadow:0 0 0 1px var(--rule)}
+.lga{display:inline-flex;transition:transform .2s}.lga:hover{transform:translateY(-2px)}
+.lgi img{height:22px;width:auto;max-width:96px;display:block;object-fit:contain}
 @keyframes marq{to{transform:translateX(-50%)}}
 .tl-head{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;margin:clamp(44px,7vw,96px) 0 0}
 .tl-head h2{font:300 clamp(38px,6vw,84px)/.95 var(--name);letter-spacing:-.025em}
@@ -402,7 +408,12 @@ var E={
  inlac:["INLAC",null,"IN"], certiprof:["CertiProf","https://certiprof.com","CP"], welling:["Wellingtone","https://www.wellingtone.co.uk","WE"],
  mich:["Michigan Language Assessment","https://michiganassessment.org","MI"], gob:["Gobernación de La Guajira","https://www.laguajira.gov.co","GG"], malta:["Malta",null,"MT"], edel:["Edel Brito",null,"EB"], femp:["Fondo Emprender","https://www.fondoemprender.com","FE"]
 };
-function ents(list){ return (list||[]).map(function(k){ var e=E[k]; return '<span class="e"><span class="lg" aria-hidden="true">'+e[2]+'</span>'+(e[1]?'<a href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+'</a>':e[0])+'</span>'; }).join(""); }
+var LOGO={comfa:"logos/comfa.png",mintic:"logos/mintic.png",merkur:"logos/merkur.png",uniguajira:"logos/uniguajira.png",unad:"logos/unad.png",sena:"logos/sena.png",ciat:"logos/ciat.png",callme:"logos/callme.svg"};
+function chip(k){ return LOGO[k]?'<span class="lg lgi" aria-hidden="true"><img src="'+LOGO[k]+'" alt="" loading="lazy"></span>':'<span class="lg" aria-hidden="true">'+E[k][2]+'</span>'; }
+var NAMED={uniguajira:1};
+function ents(list){ return (list||[]).map(function(k){ var e=E[k];
+  if(LOGO[k]&&!NAMED[k]) return '<span class="e">'+(e[1]?'<a class="lga" href="'+e[1]+'" target="_blank" rel="noopener" title="'+e[0]+'" aria-label="'+e[0]+'">'+chip(k)+'</a>':chip(k))+'</span>';
+  return '<span class="e">'+chip(k)+(e[1]?'<a href="'+e[1]+'" target="_blank" rel="noopener">'+e[0]+'</a>':e[0])+'</span>'; }).join(""); }
 
 /* ---------------- data ---------------- */
 var GUA="La Guajira, Colombia", RIO="Riohacha, La Guajira";
@@ -952,7 +963,7 @@ function buildCV(){
   var side=SIDE.map(function(g){ return '<h3>'+tr(g[0])+'</h3><ul>'+g[1].map(function(i){ var sm=i[1]?dm(tr(i[1])):""; return '<li>'+tr(i[0])+(sm?'<small>'+sm+'</small>':'')+'</li>'; }).join("")+'</ul>'; }).join("");
   var dl='<div class="dls"><h3>'+u("dl")+'</h3>'+Object.keys(CVP).map(function(p){ var P=CVP[p];
     return '<div class="dlc" style="--c:'+P.c+'"><b>'+tr(P.n)+'</b><span>'+tr(P.t)+'</span><div class="dlb"><a href="'+cvFile(p,"es")+'" download>'+FLAG.es+' PDF</a><a href="'+cvFile(p,"en")+'" download>'+FLAG.en+' PDF</a></div></div>'; }).join("")+'</div>';
-  $("cvWrap").innerHTML='<div class="shead"><h2><span>CV</span></h2><p class="prof">'+tr(CVP.proyectos.pf)+'</p></div>'+dl+'<div class="cv"><div>'+jobs+'</div><div class="side">'+side+'</div></div>';
+  $("cvWrap").innerHTML='<div class="shead"><h2><span>CV</span></h2><p class="prof">'+u("bio")+'</p></div>'+dl+'<div class="cv"><div>'+jobs+'</div><div class="side">'+side+'</div></div>';
 }
 var FLAG={es:'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
  en:'<svg viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>'};
@@ -993,7 +1004,9 @@ function buildStatic(){
   var cl={}; lists("implementador").forEach(function(x){ if(x.cl) cl[x.cl]=1; });
   $("three").innerHTML=[["proyectos",lists("proyectos").length,"m_p","p"],["docencia",nc,"m_d","d"],["implementador",Object.keys(cl).length,"m_q","q"]].map(function(m){
     return '<a href="#'+m[0]+'" data-go="'+m[0]+'"><b>'+m[1]+'</b><span><i class="dot" style="background:var('+KIND[m[3]].c+')"></i>'+u(m[2])+'</span></a>'; }).join("");
-  var mk=["comfa","mintic","oit","fa","epg","merkur","uniguajira","unad","sena","pmi","icontec","callme","gob","urbe"].map(function(k){ return '<span class="lg" title="'+E[k][0]+'">'+E[k][2]+'</span>'; }).join("");
+  /* only organisations served: employers, clients, funders of the work, institutions taught at */
+  var mk=["comfa","merkur","epg","mintic","fa","oit","minenergia","gob","uniguajira","unad","sena","callme","gecco","ecav","gyd","ciat","coop","egb","edel","frig","ifata","nunchia"].map(function(k){
+    return LOGO[k]?'<span class="mq" title="'+E[k][0]+'"><img src="'+LOGO[k]+'" alt="'+E[k][0]+'"></span>':'<span class="mq mqt">'+E[k][0]+'</span>'; }).join("");
   $("marq").innerHTML=mk+mk;
   $("legend").innerHTML=["p","d","q","h"].map(function(k){ return '<span><i class="dot" style="background:var('+KIND[k].c+')"></i>'+tr(KIND[k].n)+'</span>'; }).join("");
 }
